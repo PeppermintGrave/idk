@@ -1,820 +1,1143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d18">
-<title>For Aradhya ᥫ᭡</title>
-<link rel="icon" type="image/png" href="./favicon.png">
-<style>
-@font-face{font-family:Merge;src:url("https://raw.githubusercontent.com/PeppermintGrave/custom-font/main/MergedFont.ttf") format("truetype");font-display:swap}
-:root{
-  color-scheme:dark;
-  --bg:#100d18;
-  --ink:#f5edf2;
-  --muted:#bfaebf;
-  --rose:#f0bdd1;
-  --lavender:#cbbbe8;
-  --peach:#f5d5df;
-  --line:rgba(240,189,209,.22);
-  --line-soft:rgba(240,189,209,.11);
-  --card-top:rgba(39,29,49,.86);
-  --card-bot:rgba(22,17,30,.92);
-}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}
-body{
-  position:relative;
-  min-height:100vh;
-  margin:0;
-  color:var(--ink);
-  font-family:Merge,Georgia,serif;
-  background:
-    radial-gradient(ellipse at 50% -4%,rgba(233,182,201,.17),transparent 36rem),
-    radial-gradient(ellipse at 12% 28%,rgba(155,112,173,.15),transparent 30rem),
-    radial-gradient(ellipse at 88% 78%,rgba(218,153,185,.13),transparent 34rem),
-    radial-gradient(ellipse at 5% 92%,rgba(111,82,137,.16),transparent 32rem),
-    linear-gradient(155deg,#100d18,#161020 55%,#0d0a14);
-  background-attachment:fixed;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetDrop — Roblox Studio Open Cloud Uploader</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      /* Authentic Roblox Dark Theme / Studio Palette */
+      --bg-base: #111216;
+      --bg-stud: #181a20;
+      --card-bg: #1e2026;
+      --card-header: #252830;
+      --input-bg: #13151a;
+      --border: #333742;
+      --border-strong: #464b59;
+      --border-focus: #00a2ff;
+      --text-main: #ffffff;
+      --text-muted: #adb5bd;
+      --rbx-blue: #00a2ff;
+      --rbx-blue-hover: #0088d6;
+      --rbx-blue-shadow: #0066a1;
+      --rbx-green: #00b06f;
+      --rbx-green-hover: #00965e;
+      --rbx-green-shadow: #006e45;
+      --rbx-red: #f64747;
+      --rbx-yellow: #f5b041;
+      --warn-bg: rgba(245, 176, 65, 0.1);
+      --warn-border: rgba(245, 176, 65, 0.35);
+      --warn-text: #f8c471;
+    }
 
-/* Soft ambient starlight & floating hearts */
-.ambient-sky{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  overflow:hidden;
-}
-.orb{
-  position:absolute;
-  border-radius:50%;
-  filter:blur(65px);
-  opacity:.42;
-  animation:orb-float 16s ease-in-out infinite alternate;
-}
-.orb-1{width:280px;height:280px;top:-60px;left:12%;background:rgba(233,182,201,.24)}
-.orb-2{width:320px;height:320px;bottom:-80px;right:8%;background:rgba(181,158,224,.2);animation-delay:-6s}
-.orb-3{width:200px;height:200px;top:45%;left:55%;background:rgba(243,198,215,.12);animation-delay:-11s}
-@keyframes orb-float{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(24px,-28px,0) scale(1.12)}
-}
-.sparkle{
-  position:absolute;
-  color:rgba(245,213,223,.48);
-  font-size:11px;
-  user-select:none;
-  animation:twinkle var(--dur,5s) ease-in-out infinite;
-  animation-delay:var(--del,0s);
-}
-@keyframes twinkle{
-  0%,100%{opacity:.12;transform:scale(.75) translateY(0)}
-  50%{opacity:.78;transform:scale(1.15) translateY(-6px)}
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Builder Sans", "Gotham SSm", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-button,a,input{font:inherit;-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
-[hidden]{display:none!important}
+    /* Classic Roblox Baseplate Stud Texture */
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 16px 56px;
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 3px, transparent 4px),
+        radial-gradient(rgba(0, 0, 0, 0.45) 4px, transparent 5px),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 1px 2px, 0 0, 0 0;
+    }
 
-.view{
-  position:relative;
-  z-index:1;
-  min-height:100svh;
-  width:100%;
-  padding:34px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  animation:view-rise .65s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes view-rise{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
+    /* Subtle Studio Top Ribbon Bar */
+    .studio-ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rbx-blue) 0%, #00d2ff 50%, var(--rbx-green) 100%);
+      z-index: 100;
+    }
 
-/* Letter View */
-.letter-shell{width:min(100%,670px);padding:20px 0;text-align:center}
-.mark{
-  position:relative;
-  width:72px;
-  height:72px;
-  margin:0 auto 22px;
-  display:grid;
-  place-items:center;
-  color:var(--rose);
-  font-size:40px;
-  line-height:1;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(233,182,201,.16),rgba(233,182,201,.02) 68%,transparent 72%);
-}
-.mark::after{
-  content:"";
-  position:absolute;
-  inset:8px;
-  border-radius:50%;
-  border:1px dashed rgba(240,189,209,.28);
-  animation:halo-spin 22s linear infinite;
-}
-@keyframes halo-spin{to{transform:rotate(360deg)}}
-.mark-symbol{
-  display:inline-block;
-  transform-origin:center;
-  animation:heart-breathe 2.8s cubic-bezier(.45,0,.55,1) infinite;
-  will-change:transform,text-shadow;
-}
-@keyframes heart-breathe{
-  0%,100%{transform:scale(.9) rotate(-4deg);text-shadow:0 0 6px rgba(233,182,201,.28)}
-  50%{transform:scale(1.16) rotate(4deg);text-shadow:0 0 14px rgba(240,189,209,.7),0 0 28px rgba(233,182,201,.32)}
-}
+    /* Main Roblox Studio Dock Window */
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
 
-.letter{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding:clamp(34px,6vw,58px) clamp(24px,7vw,66px);
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:
-    radial-gradient(circle at top right,rgba(240,189,209,.1),transparent 45%),
-    radial-gradient(circle at bottom left,rgba(203,187,232,.08),transparent 45%),
-    linear-gradient(155deg,var(--card-top),var(--card-bot));
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  box-shadow:
-    0 30px 90px rgba(0,0,0,.42),
-    0 0 0 1px rgba(255,255,255,.03) inset,
-    0 18px 40px -18px rgba(233,182,201,.16);
-  text-align:left;
-  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .4s ease;
-}
-.letter:hover{
-  transform:translateY(-2px);
-  border-color:rgba(240,189,209,.34);
-  box-shadow:
-    0 36px 96px rgba(0,0,0,.48),
-    0 0 0 1px rgba(255,255,255,.05) inset,
-    0 20px 50px -16px rgba(233,182,201,.24);
-}
-.watermark{
-  position:absolute;
-  z-index:-1;
-  left:50%;
-  top:52%;
-  transform:translate(-50%,-50%);
-  color:rgba(240,189,209,.075);
-  font-size:clamp(13rem,38vw,21rem);
-  line-height:1;
-  white-space:nowrap;
-  pointer-events:none;
-  user-select:none;
-}
-.letter:before,.letter:after{
-  content:"";
-  position:absolute;
-  left:32px;
-  right:32px;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(240,189,209,.32),transparent);
-}
-.letter:before{top:16px}
-.letter:after{bottom:16px}
+    /* Studio Window Titlebar */
+    .studio-titlebar {
+      background: var(--card-header);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.corner-charm{
-  position:absolute;
-  font-size:.75rem;
-  color:rgba(240,189,209,.45);
-  pointer-events:none;
-  user-select:none;
-}
-.corner-tl{top:10px;left:16px}
-.corner-tr{top:10px;right:16px}
-.corner-bl{bottom:10px;left:16px}
-.corner-br{bottom:10px;right:16px}
+    .studio-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
 
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin:0 auto 18px;
-  padding:5px 14px;
-  border-radius:999px;
-  border:1px solid rgba(240,189,209,.2);
-  background:rgba(240,189,209,.06);
-  color:var(--rose);
-  font-size:.7rem;
-  letter-spacing:.2em;
-  text-align:center;
-}
-.letter .eyebrow{display:table}
+    .studio-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 176, 111, 0.14);
+      border: 1px solid rgba(0, 176, 111, 0.4);
+      color: #4ade80;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
 
-h1{
-  margin:0 0 26px;
-  background:linear-gradient(135deg,#fff0f6 15%,#f2cce0 55%,#d5c6f0 95%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  font-size:clamp(2.2rem,7vw,3.3rem);
-  line-height:1.14;
-  font-weight:400;
-  letter-spacing:-.03em;
-  text-align:center;
-  filter:drop-shadow(0 4px 18px rgba(233,182,201,.14));
-}
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00b06f;
+      box-shadow: 0 0 6px #00b06f;
+    }
 
-.copy{color:#ece2ed;font-size:clamp(1.01rem,2.8vw,1.12rem);line-height:1.92}
-.copy p{margin:0 0 18px}
-.copy .hello{
-  color:#f7d5e4;
-  font-size:1.15em;
-  letter-spacing:.01em;
-}
+    .inner-body {
+      padding: 22px 24px 26px;
+    }
 
-.signature{
-  margin:28px 0 0;
-  padding-top:16px;
-  border-top:1px dashed rgba(240,189,209,.18);
-  color:var(--rose);
-  line-height:1.8;
-  text-align:right;
-}
-.signature span{display:block;color:var(--muted);font-size:.82rem;letter-spacing:.1em}
+    /* Header with Tilted Roblox Cheez-It Square Logo */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
 
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.action{
-  position:relative;
-  overflow:hidden;
-  min-height:48px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:11px 26px;
-  border:1px solid rgba(240,189,209,.4);
-  border-radius:999px;
-  color:#f5e8f1;
-  background:rgba(203,151,183,.1);
-  text-decoration:none;
-  cursor:pointer;
-  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,filter .25s ease;
-}
-.action.primary{
-  color:#201524;
-  border-color:rgba(255,255,255,.35);
-  background:linear-gradient(125deg,#f4cadc 0%,#e5c1dc 48%,#cbbce9 100%);
-  box-shadow:
-    0 10px 30px rgba(224,167,199,.26),
-    0 2px 8px rgba(255,255,255,.25) inset;
-}
-.action.primary::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:-120%;
-  width:70%;
-  height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-  transform:skewX(-22deg);
-  transition:left .65s ease;
-}
-.action.primary:hover::before{left:160%}
-.action:hover{
-  transform:translateY(-2px) scale(1.02);
-  box-shadow:0 14px 36px rgba(224,167,199,.36);
-}
-.action:active{transform:translateY(0) scale(.99)}
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b303c 0%, #191c24 100%);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
 
-.foot{margin:22px 0 0;color:rgba(207,190,214,.68);font-size:.76rem;letter-spacing:.09em;text-align:center}
+    /* Iconic Tilted Roblox Square-with-Hole SVG */
+    .rbx-tilt-icon {
+      transform: rotate(-14deg);
+      filter: drop-shadow(0 2px 6px rgba(0, 162, 255, 0.35));
+    }
 
-/* Archive View */
-.archive-view{align-items:flex-start;padding-top:clamp(36px,7vh,68px);padding-bottom:54px}
-.archive-shell{width:min(100%,800px);margin:0 auto}
-.archive-head{margin:0 auto 30px;text-align:center}
-.archive-head .eyebrow{margin-bottom:14px}
-.archive-head h1{margin-bottom:14px}
-.intro{max-width:600px;margin:auto;color:var(--muted);font-size:clamp(1rem,2.7vw,1.08rem);line-height:1.88}
-.credit{margin:14px 0 0;color:#dcc8e3;font-size:.78rem;letter-spacing:.14em}
+    .header-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-.player{
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:
-    radial-gradient(circle at top left,rgba(240,189,209,.09),transparent 42%),
-    linear-gradient(155deg,var(--card-top),var(--card-bot));
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  box-shadow:
-    0 28px 80px rgba(0,0,0,.42),
-    0 0 0 1px rgba(255,255,255,.03) inset;
-}
+    .version-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--rbx-blue);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-.now{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:22px clamp(18px,4vw,30px) 20px;
-  border-bottom:1px solid var(--line-soft);
-  background:linear-gradient(105deg,rgba(233,182,201,.11),rgba(177,156,219,.08));
-}
-.disc{
-  position:relative;
-  flex-shrink:0;
-  width:52px;
-  height:52px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:
-    radial-gradient(circle at center,#1d1626 0 22%,rgba(240,189,209,.55) 23% 26%,#261d32 27% 58%,rgba(240,189,209,.25) 59% 61%,#191322 62% 100%);
-  border:1px solid rgba(240,189,209,.35);
-  box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 18px rgba(233,182,201,.15);
-  color:var(--rose);
-  font-size:13px;
-  animation:disc-spin 9s linear infinite;
-  animation-play-state:paused;
-}
-.player.is-playing .disc{
-  animation-play-state:running;
-  box-shadow:0 6px 22px rgba(0,0,0,.38),0 0 24px rgba(240,189,209,.32);
-}
-@keyframes disc-spin{to{transform:rotate(360deg)}}
-.now-meta{min-width:0;flex:1}
-.now-label{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin:0 0 6px;
-  color:var(--rose);
-  font-size:.69rem;
-  letter-spacing:.19em;
-}
-.eq{
-  display:inline-flex;
-  align-items:flex-end;
-  gap:2px;
-  height:10px;
-  opacity:.35;
-  transition:opacity .3s ease;
-}
-.player.is-playing .eq{opacity:1}
-.eq i{
-  display:block;
-  width:2px;
-  height:4px;
-  border-radius:2px;
-  background:var(--rose);
-  animation:eq-bounce .9s ease-in-out infinite alternate;
-  animation-play-state:paused;
-}
-.player.is-playing .eq i{animation-play-state:running}
-.eq i:nth-child(2){animation-delay:.2s}
-.eq i:nth-child(3){animation-delay:.4s}
-@keyframes eq-bounce{0%{height:3px}100%{height:10px}}
+    .header-text p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
 
-.now-title{
-  min-height:1.45em;
-  margin:0;
-  color:#f7e2ec;
-  font-size:clamp(1.22rem,4vw,1.65rem);
-  font-weight:400;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
+    /* Studio Collapsible Help Drawer */
+    details.guide {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--rbx-blue);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
 
-.controls{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;
-  gap:16px;
-  padding:18px clamp(17px,4vw,28px);
-  border-bottom:1px solid var(--line-soft);
-  background:rgba(15,11,22,.28);
-}
-.transport{display:flex;align-items:center;gap:9px}
-.icon{
-  width:41px;
-  height:41px;
-  display:grid;
-  place-items:center;
-  padding:0;
-  border:1px solid rgba(233,194,226,.24);
-  border-radius:50%;
-  color:#f5e7f1;
-  background:rgba(255,255,255,.045);
-  cursor:pointer;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.icon:hover:not(:disabled){
-  background:rgba(240,189,209,.16);
-  border-color:rgba(240,189,209,.55);
-  transform:scale(1.06);
-}
-.icon:active:not(:disabled){transform:scale(.96)}
-.icon:disabled{opacity:.34;cursor:not-allowed}
-.icon.main{
-  width:50px;
-  height:50px;
-  color:#201524;
-  border:1px solid rgba(255,255,255,.35);
-  background:linear-gradient(135deg,#f4cadc,#cbbce9);
-  box-shadow:0 8px 24px rgba(224,167,199,.25);
-}
-.icon.main:hover:not(:disabled){
-  background:linear-gradient(135deg,#f7d4e3,#d4c6f0);
-  box-shadow:0 10px 28px rgba(224,167,199,.38);
-}
-.icon.main:disabled{opacity:.42;box-shadow:none}
+    details.guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.timeline{min-width:0}
-.range{
-  -webkit-appearance:none;
-  appearance:none;
-  width:100%;
-  height:6px;
-  display:block;
-  margin:0;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--rose) var(--fill,0%),rgba(255,255,255,.11) var(--fill,0%));
-  cursor:pointer;
-  transition:height .15s ease;
-}
-.range:hover:not(:disabled){height:7px}
-.range::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  appearance:none;
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:#fff2f7;
-  border:2px solid var(--rose);
-  box-shadow:0 0 10px rgba(240,189,209,.65);
-  cursor:pointer;
-  transition:transform .15s ease;
-}
-.range::-webkit-slider-thumb:hover{transform:scale(1.2)}
-.range::-moz-range-thumb{
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:#fff2f7;
-  border:2px solid var(--rose);
-  box-shadow:0 0 10px rgba(240,189,209,.65);
-  cursor:pointer;
-}
-.range:disabled{opacity:.35;cursor:not-allowed}
+    details.guide summary::-webkit-details-marker { display: none; }
 
-.time{display:flex;justify-content:space-between;margin-top:8px;color:#b4a6bb;font-size:.75rem;font-variant-numeric:tabular-nums}
-.volume{display:flex;align-items:center;gap:8px;color:var(--rose)}
-.volume .range{width:72px}
+    details.guide p {
+      margin-top: 10px;
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
 
-.tracks{list-style:none;margin:0;padding:10px 14px 12px}
-.track{margin:4px 0}
-.track-button{
-  width:100%;
-  display:grid;
-  grid-template-columns:34px minmax(0,1fr) auto;
-  align-items:center;
-  gap:12px;
-  padding:13px 14px;
-  border:1px solid transparent;
-  border-radius:14px;
-  color:var(--ink);
-  background:transparent;
-  text-align:left;
-  cursor:pointer;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.track-button:hover{
-  background:rgba(240,189,209,.065);
-  border-color:rgba(240,189,209,.16);
-  transform:translateX(3px);
-}
-.track-button[aria-current=true]{
-  border-color:rgba(240,189,209,.32);
-  background:linear-gradient(95deg,rgba(233,182,201,.15),rgba(195,174,232,.09));
-  box-shadow:0 6px 20px rgba(0,0,0,.18);
-}
-.track-no{
-  color:#a898b2;
-  text-align:center;
-  font-size:.82rem;
-  font-variant-numeric:tabular-nums;
-}
-.track-button[aria-current=true] .track-no{color:var(--rose)}
-.track-title{
-  overflow:hidden;
-  color:#ede3ee;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-  font-size:.98rem;
-}
-.track-state{
-  min-width:64px;
-  color:#d7adc8;
-  text-align:right;
-  font-size:.72rem;
-  letter-spacing:.04em;
-}
-.track-button[aria-current=true] .track-title{color:#ffd9e8}
+    details.guide code {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #252830;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #38bdf8;
+      font-size: 0.75rem;
+    }
 
-.status{
-  min-height:1.4em;
-  margin:2px 16px 14px;
-  padding:8px 14px;
-  border-radius:12px;
-  background:rgba(255,255,255,.025);
-  color:#d1b8ca;
-  font-size:.8rem;
-  text-align:center;
-}
+    details.guide a {
+      color: var(--rbx-blue);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 162, 255, 0.4);
+    }
 
-.closing{max-width:630px;margin:30px auto 0;color:#d2c3d6;font-size:1rem;line-height:1.88;text-align:center}
-.closing-signature{margin:12px 0 0;color:var(--rose);text-align:center}
-.back{
-  display:table;
-  margin:24px auto 0;
-  padding:9px 20px;
-  border-radius:999px;
-  border:1px solid rgba(240,189,209,.25);
-  background:rgba(240,189,209,.06);
-  color:#dacae4;
-  text-decoration:none;
-  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
-}
-.back:hover{
-  color:#fff0f6;
-  background:rgba(240,189,209,.14);
-  border-color:rgba(240,189,209,.55);
-  transform:translateY(-1px);
-}
+    details.guide a:hover {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
 
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* Studio Property Fields */
+    .field-group { margin-bottom: 16px; }
 
-/* Mosaic Transition */
-.mosaic-overlay{position:fixed;inset:0;z-index:99999;display:grid;pointer-events:none;overflow:hidden;contain:strict}
-.mosaic-tile{min-width:0;min-height:0;opacity:0;background:linear-gradient(145deg,#24182e,#100d18 75%);transform:scale(.72);will-change:transform,opacity}
-.mosaic-tile.cover{animation:mosaic-cover .27s cubic-bezier(.2,.7,.25,1) both}
-.mosaic-tile.reveal{animation:mosaic-reveal .27s cubic-bezier(.2,.7,.25,1) both}
-@keyframes mosaic-cover{0%{opacity:0;transform:scale(.72)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
-@keyframes mosaic-reveal{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.72)}}
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
 
-@media(max-width:600px){
-  .view{padding-left:13px;padding-right:13px}
-  .letter{padding:36px 22px;border-radius:20px}
-  .now{padding:18px 18px 16px;gap:13px}
-  .disc{width:44px;height:44px}
-  .controls{grid-template-columns:1fr auto;gap:14px 10px}
-  .timeline{grid-column:1/-1;grid-row:2}
-  .transport{grid-column:1;grid-row:1}
-  .volume{grid-column:2;grid-row:1}
-  .volume .range{width:58px}
-  .tracks{padding-left:8px;padding-right:8px}
-  .track-button{grid-template-columns:27px minmax(0,1fr) auto;gap:8px;padding:12px 10px}
-  .track-title{font-size:.92rem}
-}
-@media(max-width:360px){
-  .volume .range{width:47px}
-  .transport{gap:5px}
-  .icon{width:37px;height:37px}
-  .icon.main{width:44px;height:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-  .mosaic-tile.cover,.mosaic-tile.reveal{animation-duration:.01ms}
-}
-</style>
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 13px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:hover, textarea:hover, select:hover {
+      border-color: var(--border-strong);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(0, 162, 255, 0.25);
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+    .toggle-eye:hover { color: #ffffff; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px;
+    }
+
+    /* Roblox Studio Toolbox Asset Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    .cat-card:hover {
+      background: #23262f;
+      border-color: var(--border-strong);
+    }
+
+    .cat-card.active {
+      background: rgba(0, 162, 255, 0.12);
+      border-color: var(--rbx-blue);
+      box-shadow: inset 0 0 0 1px var(--rbx-blue);
+    }
+
+    .cat-card svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text-muted);
+      transition: stroke 0.15s;
+    }
+
+    .cat-card.active svg {
+      stroke: var(--rbx-blue);
+    }
+
+    .cat-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cat-ext {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+    }
+
+    /* Studio Info / Warning Banner */
+    .warn-box {
+      font-size: 0.78rem;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Studio Import Dropzone */
+    .drop-zone {
+      border: 2px dashed var(--border-strong);
+      background: var(--input-bg);
+      border-radius: 8px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--rbx-blue);
+      background: rgba(0, 162, 255, 0.08);
+    }
+
+    .drop-zone.has-file {
+      border-style: solid;
+      border-color: var(--rbx-green);
+      background: rgba(0, 176, 111, 0.09);
+    }
+
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drop-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      stroke: var(--rbx-blue);
+    }
+
+    .drop-zone.has-file .drop-icon { stroke: var(--rbx-green); }
+
+    .drop-main {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .drop-sub {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Roblox Loading Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--rbx-green);
+      transition: width 0.2s ease;
+    }
+
+    /* Iconic Roblox Green Action Button (Play / Publish Style) */
+    .btn-primary {
+      width: 100%;
+      background: var(--rbx-green);
+      color: #ffffff;
+      border: none;
+      border-bottom: 3px solid var(--rbx-green-shadow);
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--rbx-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Secondary Utility Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      background: #272b35;
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .btn-secondary:hover {
+      background: #323744;
+      color: #ffffff;
+    }
+
+    .btn-copy {
+      display: none;
+      border-color: var(--rbx-blue);
+      color: #38bdf8;
+      background: rgba(0, 162, 255, 0.12);
+    }
+
+    .btn-copy:hover {
+      background: rgba(0, 162, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .btn-clear-full {
+      grid-column: 1 / -1;
+      color: var(--text-muted);
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    .btn-clear-full:hover {
+      border-color: var(--rbx-red);
+      color: #fca5a5;
+      background: rgba(246, 71, 71, 0.08);
+    }
+
+    /* Roblox Studio Output Widget */
+    .terminal {
+      margin-top: 18px;
+      background: #101216;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .terminal-bar {
+      background: #252830;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .terminal-title {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terminal-badge {
+      font-size: 0.65rem;
+      background: #13151a;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+
+    #logBody {
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #4ade80;
+    }
+
+    #logBody a {
+      color: #38bdf8;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+      opacity: 0.75;
+    }
+  </style>
 </head>
 <body>
-<div class="ambient-sky" aria-hidden="true">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <span class="sparkle" style="top:11%;left:14%;--dur:4.6s;--del:0s">✦</span>
-  <span class="sparkle" style="top:18%;right:16%;--dur:5.4s;--del:1.2s">♡</span>
-  <span class="sparkle" style="top:42%;left:8%;--dur:6.1s;--del:2.1s">·</span>
-  <span class="sparkle" style="top:58%;right:10%;--dur:4.9s;--del:.7s">✦</span>
-  <span class="sparkle" style="bottom:18%;left:18%;--dur:5.8s;--del:1.8s">♡</span>
-  <span class="sparkle" style="bottom:14%;right:22%;--dur:4.4s;--del:2.6s">✦</span>
-</div>
+  <div class="studio-ribbon"></div>
 
-<main>
-<section id="letterView" class="view" aria-labelledby="letterTitle">
-<div class="letter-shell">
-<div class="mark" aria-hidden="true"><span class="mark-symbol">ᥫ᭡</span></div>
-<article class="letter">
-<span class="corner-charm corner-tl" aria-hidden="true">♡</span>
-<span class="corner-charm corner-tr" aria-hidden="true">✦</span>
-<span class="corner-charm corner-bl" aria-hidden="true">✦</span>
-<span class="corner-charm corner-br" aria-hidden="true">♡</span>
-<span class="watermark" aria-hidden="true">ꨄ</span>
-<p class="eyebrow">✦ A LITTLE NOTE, FROM ME TO YOU ✦</p>
-<h1 id="letterTitle">For Aradhya.</h1>
-<div class="copy">
-  <p class="hello">Hey Aradhya,</p>
+  <div class="container">
+    <!-- Roblox Studio Dock Window Bar -->
+    <div class="studio-titlebar">
+      <div class="studio-tab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00a2ff" stroke-width="2.4">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+        </svg>
+        <span>Asset Manager &bull; Open Cloud v1</span>
+      </div>
+      <div class="studio-status-pill">
+        <span class="status-dot"></span>
+        <span>RELAY ONLINE</span>
+      </div>
+    </div>
 
-  <p>Feels a little weird making a whole page for someone I literally see every day, knowing you might never even stumble across it. Still, I wanted to leave something here for you, with no expectations attached.</p>
+    <div class="inner-body">
+      <div class="header">
+        <div class="logo-badge">
+          <!-- Iconic Tilted Roblox Square Logo -->
+          <svg class="rbx-tilt-icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M4 2H20C21.1046 2 22 2.89543 22 4V20C22 21.1046 21.1046 22 20 22H4C2.89543 22 2 21.1046 2 20V4C2 2.89543 2.89543 2 4 2ZM9.5 9.5V14.5H14.5V9.5H9.5Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>AssetDrop <span class="version-tag">Studio</span></h1>
+          <p>Publish 3D models, decals, audio &amp; animations to Roblox Inventory</p>
+        </div>
+      </div>
 
-  <p>There are just some things that are easier to write down than say out loud in person. Nothing complicated—I just genuinely hope you're doing alright, that things are going well for you, and that you always have plenty of reasons to smile.</p>
+      <details class="guide">
+        <summary>
+          <span>Creator Hub API Key Setup</span>
+          <span>&#9662;</span>
+        </summary>
+        <p>
+          1. Open <a href="https://create.roblox.com/dashboard/credentials" target="_blank">Creator Hub Credentials</a> and generate an API Key.<br>
+          2. Add <code>assets:write</code> permission and set Accepted IP to <code>0.0.0.0/0</code>.<br>
+          3. Credentials stay stored 100% locally in your browser's <code>localStorage</code>.
+        </p>
+      </details>
 
-  <p>I put this together as a quiet way of saying I care, without making things awkward or asking anything of you.</p>
+      <div class="field-group">
+        <label for="apiKey">Open Cloud API Key</label>
+        <div class="input-wrap">
+          <input type="password" id="apiKey" placeholder="Paste your Creator Hub API Key..." />
+          <button type="button" class="toggle-eye" onclick="toggleKeyVisibility()" aria-label="Toggle API key visibility">
+            <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-  <p>Maybe you'll never see this. Part of me really hopes you do, though. And if you are reading this right now, I hope today is a good one for you.</p>
-</div>
+      <div class="field-group row">
+        <div>
+          <label for="creatorType">Creator Type</label>
+          <select id="creatorType">
+            <option value="userId">User ID</option>
+            <option value="groupId">Group ID</option>
+          </select>
+        </div>
+        <div>
+          <label for="creatorId">User / Group ID</label>
+          <input type="number" id="creatorId" placeholder="e.g. 12345678" />
+        </div>
+      </div>
 
-<p class="signature">
-  With care,<br>
-  <span>PeppermintGrave</span>
-</p>
-</article>
-<div class="actions"><a class="action primary" href="./?music-archive">A little more, in music ♡</a></div>
-<p class="foot">MADE QUIETLY, WITH LOVE AND PEACE · PEPPERMINTGRAVE</p>
-</div>
-</section>
+      <div class="field-group">
+        <label>Toolbox Asset Type</label>
+        <div class="cat-grid" id="catGrid">
+          <div class="cat-card active" data-cat="Model" onclick="selectCategory('Model')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span class="cat-title">Model / Script</span>
+            <span class="cat-ext">.glb .fbx .rbxm</span>
+          </div>
 
-<section id="archiveView" class="view archive-view" aria-labelledby="archiveTitle" hidden>
-<div class="archive-shell">
-<header class="archive-head">
-<p class="eyebrow">✦ A COLLECTION OF MEMORIES ♡ ✦</p>
-<h1 id="archiveTitle">The Music Archive</h1>
-<p class="intro">Some feelings are difficult to put into words. Sometimes, they become music instead.<br>These songs were created with my team, with you in my thoughts. Every track holds a little something that words alone might not express.</p>
-<p class="credit">PEPPERMINTGRAVE · WITH MY TEAM</p>
-</header>
-<section id="playerCard" class="player" aria-label="Music player and track list">
-<div class="now">
-  <div class="disc" aria-hidden="true">♡</div>
-  <div class="now-meta">
-    <p class="now-label">NOW SELECTED <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></p>
-    <h2 id="nowTitle" class="now-title">Nothing Selected Yet</h2>
+          <div class="cat-card" data-cat="Decal" onclick="selectCategory('Decal')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="cat-title">Decal</span>
+            <span class="cat-ext">.png .jpg .tga</span>
+          </div>
+
+          <div class="cat-card" data-cat="Image" onclick="selectCategory('Image')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span class="cat-title">Texture / Img</span>
+            <span class="cat-ext">.png .jpg .bmp</span>
+          </div>
+
+          <div class="cat-card" data-cat="Audio" onclick="selectCategory('Audio')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <span class="cat-title">Audio</span>
+            <span class="cat-ext">.mp3 .ogg .wav</span>
+          </div>
+
+          <div class="cat-card" data-cat="Animation" onclick="selectCategory('Animation')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span class="cat-title">Animation</span>
+            <span class="cat-ext">.rbxm .rbxmx</span>
+          </div>
+
+          <div class="cat-card" data-cat="Video" onclick="selectCategory('Video')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span class="cat-title">Video</span>
+            <span class="cat-ext">.mp4 .mov</span>
+          </div>
+        </div>
+
+        <div id="categoryHint" class="warn-box"></div>
+      </div>
+
+      <div class="field-group">
+        <label>Import Asset File</label>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="assetFile" onchange="handleFileSelect(this)" />
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <div class="drop-main" id="dropMainText">Click to import or drag asset file here</div>
+          <div class="drop-sub" id="dropSubText">Max 20 MB &bull; .glb, .gltf, .fbx, .rbxm, .rbxmx</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="displayName">Asset Name</label>
+        <input type="text" id="displayName" placeholder="Auto-fills from filename or enter custom..." maxlength="50" />
+      </div>
+
+      <div class="field-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="2" placeholder="Uploaded via AssetDrop"></textarea>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <button id="uploadBtn" class="btn-primary" onclick="uploadAsset()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Publish to Roblox Inventory</span>
+      </button>
+
+      <div class="action-grid">
+        <button type="button" id="copyRawIdBtn" class="btn-secondary btn-copy" onclick="copyRawAssetId()">Copy Asset ID</button>
+        <button type="button" id="copyUriBtn" class="btn-secondary btn-copy" onclick="copyRbxAssetUri()">Copy rbxassetid://</button>
+        <button type="button" class="btn-secondary btn-clear-full" onclick="clearSavedData()">Clear Saved Credentials</button>
+      </div>
+
+      <div class="terminal" id="terminalBox">
+        <div class="terminal-bar">
+          <span class="terminal-title">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00a2ff" stroke-width="2.4">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            Studio Output
+          </span>
+          <span class="terminal-badge">Open Cloud API</span>
+        </div>
+        <div id="logBody"></div>
+      </div>
+
+      <div class="disclaimer">
+        Independent community utility powered by official Roblox Open Cloud APIs. Not affiliated with or endorsed by Roblox Corporation.
+      </div>
+    </div>
   </div>
-</div>
-<div class="controls">
-<div class="transport" aria-label="Playback controls">
-<button id="previousButton" class="icon" type="button" aria-label="Previous track" disabled>|◀</button>
-<button id="playButton" class="icon main" type="button" aria-label="Play" disabled>▶</button>
-<button id="nextButton" class="icon" type="button" aria-label="Next track" disabled>▶|</button>
-</div>
-<div class="timeline"><label class="sr" for="seekBar">Seek through track</label><input id="seekBar" class="range" type="range" min="0" max="1000" value="0" disabled><div class="time"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div>
-<div class="volume"><span aria-hidden="true">♪</span><label class="sr" for="volumeBar">Volume</label><input id="volumeBar" class="range" type="range" min="0" max="1" value=".8" step=".01"></div>
-</div>
-<ol id="trackList" class="tracks" aria-label="Choose a track"></ol>
-<p id="playerStatus" class="status" role="status" aria-live="polite">Choose a song whenever you're ready.</p>
-</section>
-<p class="closing">Every song has its own sound, its own little world. But somewhere in the process of creating them, you were in my thoughts.</p>
-<p class="closing-signature">For you, Aradhya. Always with love. ♡</p>
-<a class="back" href="./">Return to the little note ♡</a>
-</div>
-</section>
-</main>
-<audio id="audioPlayer" preload="none"></audio>
-<script>
-(() => {
-"use strict";
-const letter=document.getElementById("letterView"),archive=document.getElementById("archiveView");
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let transitionBusy=false;
 
-function applyRoute(){
- const show=new URLSearchParams(location.search).has("music-archive");
- letter.hidden=show;archive.hidden=!show;
- document.title=show?"The Music Archive — For Aradhya ᥫ᭡":"For Aradhya — PeppermintGrave";
- window.scrollTo(0,0);
-}
-function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function shuffledOrder(count){
- const order=Array.from({length:count},(_,i)=>i);
- for(let i=count-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- return order;
-}
-async function runMosaic(changeView){
- if(transitionBusy)return;
- if(reduceMotion){changeView();return}
- transitionBusy=true;
- const tileSize=48;
- const cols=Math.max(6,Math.ceil(window.innerWidth/tileSize));
- const rows=Math.max(8,Math.ceil(window.innerHeight/tileSize));
- const total=cols*rows,stagger=7,duration=270;
- const order=shuffledOrder(total);
- const overlay=document.createElement("div");
- overlay.className="mosaic-overlay";
- overlay.setAttribute("aria-hidden","true");
- overlay.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
- overlay.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
- const tiles=Array.from({length:total},()=>{const tile=document.createElement("span");tile.className="mosaic-tile";overlay.appendChild(tile);return tile});
- document.body.appendChild(overlay);
- order.forEach((tileIndex,sequence)=>{tiles[tileIndex].style.animationDelay=(sequence*stagger)+"ms";tiles[tileIndex].classList.add("cover")});
- await delay((total-1)*stagger+duration+30);
- changeView();
- order.forEach((tileIndex,sequence)=>{const reverseSequence=total-1-sequence;tiles[tileIndex].style.animationDelay=(reverseSequence*stagger)+"ms";tiles[tileIndex].classList.remove("cover");tiles[tileIndex].classList.add("reveal")});
- await delay((total-1)*stagger+duration+30);
- overlay.remove();
- transitionBusy=false;
-}
-function navigateTo(url,fromHistory=false){
- const target=new URL(url,location.href);
- const norm=p=>p.replace(/\/index\.html$/i,"/").replace(/\/+$/,"")||"/";
- if(target.origin!==location.origin||norm(target.pathname)!==norm(location.pathname)){location.href=target.href;return}
- if(!fromHistory&&target.search===location.search)return;
- runMosaic(()=>{
-  if(!fromHistory)history.pushState({},"",location.pathname+target.search+target.hash);
-  applyRoute();
- }).catch(()=>{transitionBusy=false;applyRoute()});
-}
-document.querySelectorAll('a[href*="music-archive"],a.back').forEach(link=>{
- link.addEventListener("click",event=>{
-  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();navigateTo(link.href,false);
- });
-});
-window.addEventListener("popstate",()=>navigateTo(location.href,true));
-applyRoute();
+  <script>
+    const PROXY_BASE_URL = "https://roblox-glb-relay.mysticzxd0.workers.dev";
+    let currentCategory = "Model";
+    let lastUploadedAssetId = null;
 
-const tracks=[
-["Paper Moons","paper-moons.mp3"],
-["When the Night Learns Your Name","when-the-night-learns-your-name.mp3"],
-["Old Notebook","old-notebook.mp3"],
-["When You Still Knew Me","when-you-still-knew-me.mp3"],
-["Where the Silence Grows","where-the-silence-grows.mp3"],
-["Where the Daylight Ends","where-the-daylight-ends.mp3"],
-["From the Other Side of the Screen","from-the-other-side-of-the-screen.mp3"],
-["Still Here","still-here.mp3"],
-["Static Skies","static-skies.mp3"],
-["Mosslight Drift","mosslight-drift.mp3"]
-].map(([title,file])=>({title,url:"https://raw.githubusercontent.com/PeppermintGrave/PeppermintMusic/main/audio/"+file}));
+    const CATEGORY_CONFIG = {
+      Model: {
+        accept: ".glb,.gltf,.fbx,.rbxm,.rbxmx,model/gltf-binary,model/gltf+json,model/fbx,model/x-rbxm",
+        allowedExts: ["glb", "gltf", "fbx", "rbxm", "rbxmx"],
+        maxMB: 20,
+        extLabel: ".glb, .gltf, .fbx, .rbxm, .rbxmx",
+        hint: "Uploads to Inventory -> My Packages (or Group Packages). Packages are for Studio use and cannot be listed on Creator Store. Wrap .lua/.luau scripts inside a .rbxm/.rbxmx model first."
+      },
+      Decal: {
+        accept: ".png,.jpg,.jpeg,.bmp,.tga,image/png,image/jpeg,image/bmp,image/tga",
+        allowedExts: ["png", "jpg", "jpeg", "bmp", "tga"],
+        maxMB: 20,
+        extLabel: ".png, .jpg, .jpeg, .bmp, .tga",
+        hint: "Max 8000x8000 px. Uploading as a Decal creates both a Decal ID and an underlying Image ID."
+      },
+      Image: {
+        accept: ".png,.jpg,.jpeg,.bmp,.tga,image/png,image/jpeg,image/bmp,image/tga",
+        allowedExts: ["png", "jpg", "jpeg", "bmp", "tga"],
+        maxMB: 20,
+        extLabel: ".png, .jpg, .jpeg, .bmp, .tga",
+        hint: "Max 8000x8000 px. Best for SurfaceAppearance, ColorMap, and UI textures."
+      },
+      Audio: {
+        accept: ".mp3,.ogg,.wav,.flac,audio/mpeg,audio/ogg,audio/wav,audio/flac",
+        allowedExts: ["mp3", "ogg", "wav", "flac"],
+        maxMB: 20,
+        extLabel: ".mp3, .ogg, .wav, .flac",
+        hint: "Up to 7 minutes duration. Monthly upload quota applies (100/mo if ID-verified, 10/mo if unverified)."
+      },
+      Animation: {
+        accept: ".rbxm,.rbxmx,model/x-rbxm",
+        allowedExts: ["rbxm", "rbxmx"],
+        maxMB: 20,
+        extLabel: ".rbxm, .rbxmx",
+        hint: "Only native KeyframeSequence or CurveAnimation files exported as .rbxm or .rbxmx are supported."
+      },
+      Video: {
+        accept: ".mp4,.mov,video/mp4,video/mov",
+        allowedExts: ["mp4", "mov"],
+        maxMB: 20,
+        extLabel: ".mp4, .mov",
+        hint: "Requires a 13+ ID-verified account (max 5 minutes, up to 4096x2160 resolution, 2,000 Robux upload fee). Browser relay capped at 20 MB."
+      }
+    };
 
-const audio=document.getElementById("audioPlayer"),playerCard=document.getElementById("playerCard"),list=document.getElementById("trackList"),now=document.getElementById("nowTitle"),play=document.getElementById("playButton"),seek=document.getElementById("seekBar"),volume=document.getElementById("volumeBar"),elapsed=document.getElementById("currentTime"),duration=document.getElementById("totalTime"),status=document.getElementById("playerStatus"),previous=document.getElementById("previousButton"),next=document.getElementById("nextButton");
-let selected=-1,seeking=false;
-const clock=n=>!Number.isFinite(n)||n<0?"0:00":Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
-const paintRange=el=>{
- const min=Number(el.min)||0,max=Number(el.max)||100,val=Number(el.value)||0;
- el.style.setProperty("--fill",((val-min)/(max-min)*100)+"%");
-};
+    const MIME_MAP = {
+      glb: "model/gltf-binary",
+      gltf: "model/gltf+json",
+      fbx: "model/fbx",
+      rbxm: "model/x-rbxm",
+      rbxmx: "model/x-rbxm",
+      png: "image/png",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      bmp: "image/bmp",
+      tga: "image/tga",
+      mp3: "audio/mpeg",
+      ogg: "audio/ogg",
+      wav: "audio/wav",
+      flac: "audio/flac",
+      mp4: "video/mp4",
+      mov: "video/mov"
+    };
 
-function selection(){
- now.textContent=selected<0?"Nothing Selected Yet":tracks[selected].title;
- list.querySelectorAll("button").forEach((b,i)=>{
-  const active=i===selected;
-  b.setAttribute("aria-current",String(active));
-  b.querySelector(".track-state").textContent=active?(audio.paused?"Selected ♡":"Playing ♪"):"";
- });
- const ready=selected>=0;play.disabled=!ready;previous.disabled=!ready;next.disabled=!ready;seek.disabled=!ready;
-}
-function playState(){
- const on=!audio.paused&&!audio.ended;
- playerCard.classList.toggle("is-playing",on);
- play.textContent=on?"Ⅱ":"▶";
- play.setAttribute("aria-label",on?"Pause":"Play");
- play.title=on?"Pause":"Play";
- selection();
-}
-function choose(i,autoplay=true){
- selected=(i+tracks.length)%tracks.length;
- audio.pause();audio.src=tracks[selected].url;audio.load();seek.value=0;paintRange(seek);elapsed.textContent="0:00";duration.textContent="0:00";
- status.textContent="Loading “"+tracks[selected].title+"”…";selection();playState();
- if(autoplay){const promise=audio.play();if(promise&&promise.catch)promise.catch(()=>{status.textContent="Playback couldn't start. Please check your connection and try again.";playState()})}
-}
-tracks.forEach((t,i)=>{
- const li=document.createElement("li"),b=document.createElement("button"),no=document.createElement("span"),name=document.createElement("span"),state=document.createElement("span");
- li.className="track";b.type="button";b.className="track-button";b.setAttribute("aria-current","false");
- no.className="track-no";no.textContent=String(i+1).padStart(2,"0");name.className="track-title";name.textContent=t.title;state.className="track-state";
- b.append(no,name,state);b.addEventListener("click",()=>choose(i,true));li.append(b);list.append(li);
-});
-play.addEventListener("click",()=>{
- if(selected<0)return;
- if(audio.paused)audio.play().catch(()=>status.textContent="Playback couldn't start. Please check your connection and try again.");
- else audio.pause();
-});
-previous.addEventListener("click",()=>{if(selected>=0)choose(selected-1,true)});
-next.addEventListener("click",()=>{if(selected>=0)choose(selected+1,true)});
-audio.addEventListener("play",()=>{status.textContent="Now playing.";playState()});
-audio.addEventListener("pause",playState);
-audio.addEventListener("loadedmetadata",()=>{duration.textContent=clock(audio.duration);status.textContent="Ready when you are."});
-audio.addEventListener("durationchange",()=>duration.textContent=clock(audio.duration));
-audio.addEventListener("timeupdate",()=>{
- elapsed.textContent=clock(audio.currentTime);
- if(!seeking&&Number.isFinite(audio.duration)&&audio.duration>0){
-  seek.value=Math.round(audio.currentTime/audio.duration*1000);
-  paintRange(seek);
- }
-});
-audio.addEventListener("waiting",()=>status.textContent="Buffering…");
-audio.addEventListener("error",()=>{status.textContent="This track couldn't be loaded. The file may be unavailable, or the connection may have been interrupted.";playState()});
-audio.addEventListener("ended",()=>{if(selected<tracks.length-1)choose(selected+1,true);else{playState();status.textContent="You've reached the end of the collection. ♡"}});
-seek.addEventListener("input",()=>{
- seeking=true;
- paintRange(seek);
- if(Number.isFinite(audio.duration)&&audio.duration>0)elapsed.textContent=clock(Number(seek.value)/1000*audio.duration);
-});
-seek.addEventListener("change",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration;seeking=false});
-volume.addEventListener("input",()=>{audio.volume=Number(volume.value);paintRange(volume)});
-audio.volume=Number(volume.value);
-paintRange(seek);paintRange(volume);
-selection();playState();
-})();
-</script>
+    /* =========================================================
+       CORE UPLOAD & UI LOGIC
+       ========================================================= */
+    const savedFields = ["apiKey", "creatorType", "creatorId"];
+    window.addEventListener("DOMContentLoaded", () => {
+      savedFields.forEach(id => {
+        const saved = localStorage.getItem("assetdrop_" + id);
+        if (saved) document.getElementById(id).value = saved;
+      });
+      selectCategory("Model");
+    });
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById("apiKey");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-card").forEach(el => {
+        el.classList.toggle("active", el.dataset.cat === cat);
+      });
+
+      const cfg = CATEGORY_CONFIG[cat];
+      const fileInput = document.getElementById("assetFile");
+      fileInput.accept = cfg.accept;
+      fileInput.value = "";
+      resetDropZone();
+
+      document.getElementById("categoryHint").textContent = cfg.hint;
+    }
+
+    function resetDropZone() {
+      const cfg = CATEGORY_CONFIG[currentCategory];
+      const dz = document.getElementById("dropZone");
+      dz.classList.remove("has-file");
+      document.getElementById("dropMainText").textContent = "Click to import or drag asset file here";
+      document.getElementById("dropSubText").textContent = `Max ${cfg.maxMB} MB • ${cfg.extLabel}`;
+    }
+
+    function handleFileSelect(input) {
+      const file = input.files[0];
+      if (!file) return resetDropZone();
+
+      const dz = document.getElementById("dropZone");
+      dz.classList.add("has-file");
+      document.getElementById("dropMainText").textContent = file.name;
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      document.getElementById("dropSubText").textContent = `${mb} MB • Ready to publish`;
+
+      const nameInput = document.getElementById("displayName");
+      if (!nameInput.value.trim()) {
+        const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").slice(0, 50);
+        nameInput.value = cleanName;
+      }
+    }
+
+    const dzEl = document.getElementById("dropZone");
+    dzEl.addEventListener("dragover", e => { e.preventDefault(); dzEl.classList.add("dragover"); });
+    dzEl.addEventListener("dragleave", () => dzEl.classList.remove("dragover"));
+    dzEl.addEventListener("drop", () => dzEl.classList.remove("dragover"));
+
+    function saveSettings() {
+      savedFields.forEach(id => {
+        localStorage.setItem("assetdrop_" + id, document.getElementById(id).value.trim());
+      });
+    }
+
+    function showCopyButtons(show) {
+      const displayVal = show ? "block" : "none";
+      document.getElementById("copyRawIdBtn").style.display = displayVal;
+      document.getElementById("copyUriBtn").style.display = displayVal;
+    }
+
+    function clearSavedData() {
+      savedFields.forEach(id => {
+        localStorage.removeItem("assetdrop_" + id);
+        if (id !== "creatorType") document.getElementById(id).value = "";
+      });
+      lastUploadedAssetId = null;
+      showCopyButtons(false);
+      logMsg("[Studio] Saved API key and Creator ID cleared from browser storage.");
+    }
+
+    function copyRawAssetId() {
+      if (!lastUploadedAssetId) return;
+      navigator.clipboard.writeText(String(lastUploadedAssetId)).then(() => {
+        const btn = document.getElementById("copyRawIdBtn");
+        btn.textContent = `Copied: ${lastUploadedAssetId}`;
+        setTimeout(() => { btn.textContent = "Copy Asset ID"; }, 2000);
+      });
+    }
+
+    function copyRbxAssetUri() {
+      if (!lastUploadedAssetId) return;
+      const uri = `rbxassetid://${lastUploadedAssetId}`;
+      navigator.clipboard.writeText(uri).then(() => {
+        const btn = document.getElementById("copyUriBtn");
+        btn.textContent = `Copied: ${uri}`;
+        setTimeout(() => { btn.textContent = "Copy rbxassetid://"; }, 2000);
+      });
+    }
+
+    function buildProxyUrl(robloxTarget) {
+      const cleanBase = PROXY_BASE_URL.replace(/\/+$/, "");
+      return `${cleanBase}/?url=${encodeURIComponent(robloxTarget)}`;
+    }
+
+    function getConfigureUrl(assetId) {
+      return `https://create.roblox.com/dashboard/creations/store/${assetId}/configure`;
+    }
+
+    function logMsg(msg, isError = false, isHtml = false) {
+      const box = document.getElementById("terminalBox");
+      const body = document.getElementById("logBody");
+      box.style.display = "block";
+      body.style.color = isError ? "#f87171" : "#4ade80";
+      if (isHtml) {
+        body.innerHTML = msg;
+      } else {
+        body.textContent = msg;
+      }
+    }
+
+    function getMimeType(file) {
+      const ext = file.name.split(".").pop().toLowerCase();
+      return MIME_MAP[ext] || file.type || "application/octet-stream";
+    }
+
+    async function pollOperation(operationPath, apiKey) {
+      const cleanPath = operationPath.replace(/^\/+/, "");
+      const targetUrl = `https://apis.roblox.com/assets/v1/${cleanPath}`;
+      const finalUrl = buildProxyUrl(targetUrl);
+
+      for (let i = 0; i < 15; i++) {
+        await new Promise(r => setTimeout(r, 2500));
+        const res = await fetch(finalUrl, {
+          headers: { "x-api-key": apiKey }
+        });
+        const data = await res.json();
+        if (data.done) return data;
+        logMsg(`[OpenCloud] Processing ${currentCategory} on Roblox servers... (Attempt ${i + 1}/15)`);
+      }
+      throw new Error("Timed out waiting for Roblox processing. Check Creator Hub -> Creations.");
+    }
+
+    function sendWithProgress(url, apiKey, formData, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("x-api-key", apiKey);
+        xhr.timeout = 180000;
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && onProgress) {
+            onProgress(Math.round((e.loaded / e.total) * 100));
+          }
+        };
+
+        xhr.onload = () => {
+          let parsed = null;
+          try { parsed = JSON.parse(xhr.responseText); } catch (_) {}
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(parsed || {});
+          } else {
+            reject(new Error(parsed ? JSON.stringify(parsed, null, 2) : `HTTP ${xhr.status}: ${xhr.responseText || "Upload rejected"}`));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("Network error or file too large for mobile/proxy connection."));
+        xhr.ontimeout = () => reject(new Error("Upload timed out after 3 minutes. Try a smaller/compressed file."));
+        xhr.send(formData);
+      });
+    }
+
+    async function uploadAsset() {
+      saveSettings();
+
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const creatorType = document.getElementById("creatorType").value;
+      const creatorId = document.getElementById("creatorId").value.trim();
+      const displayName = document.getElementById("displayName").value.trim();
+      const description = document.getElementById("description").value.trim() || "Uploaded via AssetDrop";
+      const file = document.getElementById("assetFile").files[0];
+
+      if (!apiKey || !creatorId || !displayName || !file) {
+        return logMsg("[Error] Please fill in your API Key, Creator ID, Asset Name, and select a file.", true);
+      }
+
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext === "lua" || ext === "luau" || ext === "txt") {
+        return logMsg(
+          "[Error] Raw .lua/.luau text files cannot be uploaded directly.\nWrap your script inside a .rbxm or .rbxmx model container first, then upload under 'Model / Script'.",
+          true
+        );
+      }
+
+      const cfg = CATEGORY_CONFIG[currentCategory];
+      if (!cfg.allowedExts.includes(ext)) {
+        return logMsg(
+          `[Error] '.${ext}' is not supported under ${currentCategory}.\nAllowed formats: ${cfg.extLabel}`,
+          true
+        );
+      }
+
+      const maxBytes = cfg.maxMB * 1024 * 1024;
+      if (file.size > maxBytes) {
+        return logMsg(`[Error] File exceeds the ${cfg.maxMB} MB Open Cloud limit (${(file.size / (1024 * 1024)).toFixed(2)} MB selected).`, true);
+      }
+
+      const btn = document.getElementById("uploadBtn");
+      const progWrap = document.getElementById("progressWrap");
+      const progFill = document.getElementById("progressFill");
+
+      btn.disabled = true;
+      showCopyButtons(false);
+      progWrap.style.display = "block";
+      progFill.style.width = "0%";
+      logMsg(`[OpenCloud] Uploading ${file.name} to Roblox...`);
+
+      try {
+        const requestPayload = {
+          assetType: currentCategory,
+          displayName: displayName,
+          description: description,
+          creationContext: {
+            creator: {
+              [creatorType]: String(creatorId)
+            }
+          }
+        };
+
+        const exactMime = getMimeType(file);
+        const typedBlob = new Blob([file], { type: exactMime });
+
+        const formData = new FormData();
+        formData.append("request", JSON.stringify(requestPayload));
+        formData.append("fileContent", typedBlob, file.name);
+
+        const targetUrl = "https://apis.roblox.com/assets/v1/assets";
+        const finalUrl = buildProxyUrl(targetUrl);
+
+        const result = await sendWithProgress(finalUrl, apiKey, formData, (pct) => {
+          progFill.style.width = pct + "%";
+          logMsg(`[OpenCloud] Uploading ${file.name} to Roblox... (${pct}%)`);
+        });
+
+        if (result.path) {
+          logMsg(`[OpenCloud] Upload accepted! Processing ${file.name}...`);
+          const opResult = await pollOperation(result.path, apiKey);
+          if (opResult.response && opResult.response.assetId) {
+            const assetId = opResult.response.assetId;
+            const modState = opResult.response.moderationState || "Reviewing";
+            lastUploadedAssetId = assetId;
+            showCopyButtons(true);
+
+            const configLink = getConfigureUrl(assetId);
+            logMsg(
+              `[Success] Published to Roblox Inventory!
+Asset ID: ${assetId}
+Moderation: ${modState}
+
+Configure Asset in Creator Hub:
+<a href="${configLink}" target="_blank" rel="noopener noreferrer">${configLink}</a>`,
+              false,
+              true
+            );
+          } else {
+            logMsg("[OpenCloud] Operation finished:\n" + JSON.stringify(opResult, null, 2));
+          }
+        } else {
+          logMsg("[OpenCloud] Response:\n" + JSON.stringify(result, null, 2));
+        }
+      } catch (err) {
+        logMsg(`[Upload Failed]
+${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => { progWrap.style.display = "none"; }, 1500);
+      }
+    }
+  </script>
 </body>
 </html>

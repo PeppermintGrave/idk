@@ -48,7 +48,7 @@
       overflow-x: hidden;
     }
 
-    /* Continuous Mosaic Background Layer (Inspired by index (14).html transition) */
+    /* Continuous Mosaic Background Layer */
     .mosaic-bg {
       position: fixed;
       inset: 0;
@@ -98,10 +98,10 @@
       }
     }
 
-    /* Main Card Container (Clean, no Studio dock titlebar) */
+    /* Main Card Container */
     .container {
       width: 100%;
-      max-width: 550px;
+      max-width: 560px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -234,6 +234,14 @@
       margin-bottom: 7px;
     }
 
+    .label-hint {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #38bdf8;
+    }
+
     .input-wrap {
       position: relative;
       display: flex;
@@ -350,12 +358,12 @@
       line-height: 1.5;
     }
 
-    /* Import Dropzone */
+    /* Multi-File Import Dropzone */
     .drop-zone {
       border: 2px dashed var(--border-strong);
       background: var(--input-bg);
       border-radius: 9px;
-      padding: 22px 16px;
+      padding: 20px 16px;
       text-align: center;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -383,9 +391,9 @@
     }
 
     .drop-icon {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 8px;
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 7px;
       stroke: var(--rbx-blue);
     }
 
@@ -399,9 +407,101 @@
 
     .drop-sub {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    /* Selected Batch File Queue List */
+    .file-queue {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 195px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .file-queue::-webkit-scrollbar {
+      width: 5px;
+    }
+    .file-queue::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .queue-item {
+      background: #151820;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .queue-item.status-uploading {
+      border-color: var(--rbx-blue);
+      background: rgba(0, 162, 255, 0.08);
+    }
+
+    .queue-item.status-done {
+      border-color: rgba(0, 176, 111, 0.55);
+      background: rgba(0, 176, 111, 0.08);
+    }
+
+    .queue-item.status-error {
+      border-color: rgba(246, 71, 71, 0.55);
+      background: rgba(246, 71, 71, 0.08);
+    }
+
+    .queue-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .queue-name {
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-sub {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .queue-item.status-done .queue-sub { color: #4ade80; }
+    .queue-item.status-error .queue-sub { color: #f87171; }
+    .queue-item.status-uploading .queue-sub { color: #38bdf8; }
+
+    .queue-remove {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .queue-remove:hover {
+      border-color: var(--rbx-red);
+      color: #fca5a5;
+      background: rgba(246, 71, 71, 0.14);
     }
 
     /* Roblox Loading Bar */
@@ -551,11 +651,13 @@
     #logBody {
       padding: 12px 14px;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
       color: #4ade80;
+      max-height: 260px;
+      overflow-y: auto;
     }
 
     #logBody a {
@@ -587,8 +689,8 @@
         </svg>
       </div>
       <div class="header-text">
-        <h1>AssetDrop <span class="version-tag">Open Cloud</span></h1>
-        <p>Publish 3D models, decals, audio &amp; animations to Roblox Inventory</p>
+        <h1>AssetDrop <span class="version-tag">Batch Cloud</span></h1>
+        <p>Bulk-publish 3D models, decals, audio &amp; animations to Roblox</p>
       </div>
     </div>
 
@@ -600,7 +702,7 @@
       <p>
         1. Open <a href="https://create.roblox.com/dashboard/credentials" target="_blank">Creator Hub Credentials</a> and generate an API Key.<br>
         2. Add <code>assets:write</code> permission and set Accepted IP to <code>0.0.0.0/0</code>.<br>
-        3. Credentials stay stored 100% locally in your browser's <code>localStorage</code>.
+        3. Select multiple files at once or drop batches to upload sequentially. Credentials stay in <code>localStorage</code>.
       </p>
     </details>
 
@@ -632,7 +734,10 @@
     </div>
 
     <div class="field-group">
-      <label>Toolbox Asset Type</label>
+      <label>
+        <span>Toolbox Asset Type</span>
+        <span class="label-hint">Multi-file supported</span>
+      </label>
       <div class="cat-grid" id="catGrid">
         <div class="cat-card active" data-cat="Model" onclick="selectCategory('Model')">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -694,22 +799,26 @@
     </div>
 
     <div class="field-group">
-      <label>Import Asset File</label>
+      <label>
+        <span>Import Asset Files</span>
+        <span id="fileCountBadge" class="label-hint">0 files selected</span>
+      </label>
       <div class="drop-zone" id="dropZone">
-        <input type="file" id="assetFile" onchange="handleFileSelect(this)" />
+        <input type="file" id="assetFile" multiple onchange="handleFileSelect(this)" />
         <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="17 8 12 3 7 8"></polyline>
           <line x1="12" y1="3" x2="12" y2="15"></line>
         </svg>
-        <div class="drop-main" id="dropMainText">Click to import or drag asset file here</div>
-        <div class="drop-sub" id="dropSubText">Max 20 MB &bull; .glb, .gltf, .fbx, .rbxm, .rbxmx</div>
+        <div class="drop-main" id="dropMainText">Click to import or drag multiple files here</div>
+        <div class="drop-sub" id="dropSubText">Max 20 MB per file &bull; .glb, .gltf, .fbx, .rbxm, .rbxmx</div>
       </div>
+      <div id="fileQueue" class="file-queue"></div>
     </div>
 
     <div class="field-group">
-      <label for="displayName">Asset Name</label>
-      <input type="text" id="displayName" placeholder="Auto-fills from filename or enter custom..." maxlength="50" />
+      <label for="displayName" id="displayNameLabel">Asset Name</label>
+      <input type="text" id="displayName" placeholder="Auto-fills from filename (or acts as prefix for multi-file)..." maxlength="50" />
     </div>
 
     <div class="field-group">
@@ -721,18 +830,18 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <button id="uploadBtn" class="btn-primary" onclick="uploadAsset()">
+    <button id="uploadBtn" class="btn-primary" onclick="uploadAssets()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="17 8 12 3 7 8"></polyline>
         <line x1="12" y1="3" x2="12" y2="15"></line>
       </svg>
-      <span>Publish to Roblox Inventory</span>
+      <span id="uploadBtnText">Publish to Roblox Inventory</span>
     </button>
 
     <div class="action-grid">
-      <button type="button" id="copyRawIdBtn" class="btn-secondary btn-copy" onclick="copyRawAssetId()">Copy Asset ID</button>
-      <button type="button" id="copyUriBtn" class="btn-secondary btn-copy" onclick="copyRbxAssetUri()">Copy rbxassetid://</button>
+      <button type="button" id="copyRawIdBtn" class="btn-secondary btn-copy" onclick="copyAllAssetIds()">Copy Asset ID(s)</button>
+      <button type="button" id="copyUriBtn" class="btn-secondary btn-copy" onclick="copyAllRbxAssetUris()">Copy rbxassetid://</button>
       <button type="button" class="btn-secondary btn-clear-full" onclick="clearSavedData()">Clear Saved Credentials</button>
     </div>
 
@@ -780,7 +889,6 @@
         const rows = Math.max(8, Math.ceil(window.innerHeight / tileSize));
         const total = cols * rows;
 
-        // Keep total stagger wave proportional so tiles sweep smoothly and loop continuously
         const waveSpreadMs = 2800;
         const cycleDurSec = 6.4;
         const staggerMs = waveSpreadMs / Math.max(1, total);
@@ -799,7 +907,6 @@
         });
 
         order.forEach((tileIndex, sequence) => {
-          // Negative delay starts the animation mid-cycle so the screen is immediately populated
           const delayMs = (sequence * staggerMs) - (cycleDurSec * 500);
           tiles[tileIndex].style.setProperty("--tile-delay", `${delayMs.toFixed(1)}ms`);
         });
@@ -813,11 +920,13 @@
     })();
 
     /* =========================================================
-       CORE UPLOAD & UI LOGIC
+       CORE BATCH UPLOAD & UI LOGIC
        ========================================================= */
     const PROXY_BASE_URL = "https://roblox-glb-relay.mysticzxd0.workers.dev";
     let currentCategory = "Model";
-    let lastUploadedAssetId = null;
+    let selectedFiles = [];
+    let uploadedAssets = [];
+    let isUploading = false;
 
     const CATEGORY_CONFIG = {
       Model: {
@@ -825,42 +934,42 @@
         allowedExts: ["glb", "gltf", "fbx", "rbxm", "rbxmx"],
         maxMB: 20,
         extLabel: ".glb, .gltf, .fbx, .rbxm, .rbxmx",
-        hint: "Uploads to Inventory -> My Packages (or Group Packages). Packages are for Studio use and cannot be listed on Creator Store. Wrap .lua/.luau scripts inside a .rbxm/.rbxmx model first."
+        hint: "Uploads to Inventory -> My Packages (or Group Packages). Select multiple .glb/.fbx/.rbxm files at once to batch-upload. Wrap .lua/.luau scripts inside a .rbxm/.rbxmx container first."
       },
       Decal: {
         accept: ".png,.jpg,.jpeg,.bmp,.tga,image/png,image/jpeg,image/bmp,image/tga",
         allowedExts: ["png", "jpg", "jpeg", "bmp", "tga"],
         maxMB: 20,
         extLabel: ".png, .jpg, .jpeg, .bmp, .tga",
-        hint: "Max 8000x8000 px. Uploading as a Decal creates both a Decal ID and an underlying Image ID."
+        hint: "Max 8000x8000 px per image. Select multiple decals to publish a batch; each creates both a Decal ID and an underlying Image ID."
       },
       Image: {
         accept: ".png,.jpg,.jpeg,.bmp,.tga,image/png,image/jpeg,image/bmp,image/tga",
         allowedExts: ["png", "jpg", "jpeg", "bmp", "tga"],
         maxMB: 20,
         extLabel: ".png, .jpg, .jpeg, .bmp, .tga",
-        hint: "Max 8000x8000 px. Best for SurfaceAppearance, ColorMap, and UI textures."
+        hint: "Max 8000x8000 px per texture. Ideal for batch-uploading PBR SurfaceAppearance maps (Albedo, Normal, Roughness, Metalness) or UI icons."
       },
       Audio: {
         accept: ".mp3,.ogg,.wav,.flac,audio/mpeg,audio/ogg,audio/wav,audio/flac",
         allowedExts: ["mp3", "ogg", "wav", "flac"],
         maxMB: 20,
         extLabel: ".mp3, .ogg, .wav, .flac",
-        hint: "Up to 7 minutes duration. Monthly upload quota applies (100/mo if ID-verified, 10/mo if unverified)."
+        hint: "Up to 7 minutes per track. Monthly upload quota applies (100/mo if ID-verified, 10/mo if unverified)."
       },
       Animation: {
         accept: ".rbxm,.rbxmx,model/x-rbxm",
         allowedExts: ["rbxm", "rbxmx"],
         maxMB: 20,
         extLabel: ".rbxm, .rbxmx",
-        hint: "Only native KeyframeSequence or CurveAnimation files exported as .rbxm or .rbxmx are supported."
+        hint: "Only native KeyframeSequence or CurveAnimation files exported as .rbxm or .rbxmx are supported. Select multiple files to upload an entire animation pack."
       },
       Video: {
         accept: ".mp4,.mov,video/mp4,video/mov",
         allowedExts: ["mp4", "mov"],
         maxMB: 20,
         extLabel: ".mp4, .mov",
-        hint: "Requires a 13+ ID-verified account (max 5 minutes, up to 4096x2160 resolution, 2,000 Robux upload fee). Browser relay capped at 20 MB."
+        hint: "Requires a 13+ ID-verified account (max 5 minutes, up to 4096x2160 resolution, 2,000 Robux upload fee per video). Browser relay capped at 20 MB per file."
       }
     };
 
@@ -898,6 +1007,7 @@
     }
 
     function selectCategory(cat) {
+      if (isUploading) return;
       currentCategory = cat;
       document.querySelectorAll(".cat-card").forEach(el => {
         el.classList.toggle("active", el.dataset.cat === cat);
@@ -907,34 +1017,134 @@
       const fileInput = document.getElementById("assetFile");
       fileInput.accept = cfg.accept;
       fileInput.value = "";
-      resetDropZone();
+      selectedFiles = [];
+      renderFileQueue();
 
       document.getElementById("categoryHint").textContent = cfg.hint;
     }
 
-    function resetDropZone() {
-      const cfg = CATEGORY_CONFIG[currentCategory];
-      const dz = document.getElementById("dropZone");
-      dz.classList.remove("has-file");
-      document.getElementById("dropMainText").textContent = "Click to import or drag asset file here";
-      document.getElementById("dropSubText").textContent = `Max ${cfg.maxMB} MB • ${cfg.extLabel}`;
+    function cleanBaseName(filename) {
+      return filename.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 50) || "Untitled Asset";
     }
 
     function handleFileSelect(input) {
-      const file = input.files[0];
-      if (!file) return resetDropZone();
+      if (isUploading) return;
+      const incoming = Array.from(input.files || []);
+      if (!incoming.length) return;
 
-      const dz = document.getElementById("dropZone");
-      dz.classList.add("has-file");
-      document.getElementById("dropMainText").textContent = file.name;
-      const mb = (file.size / (1024 * 1024)).toFixed(2);
-      document.getElementById("dropSubText").textContent = `${mb} MB • Ready to publish`;
+      // Merge new files while avoiding exact name+size duplicates
+      incoming.forEach(file => {
+        const exists = selectedFiles.some(item => item.file.name === file.name && item.file.size === file.size);
+        if (!exists) {
+          selectedFiles.push({
+            file,
+            status: "pending",
+            detail: `${(file.size / (1024 * 1024)).toFixed(2)} MB • Queued`,
+            assetId: null
+          });
+        }
+      });
+
+      // Reset input value so the user can add even more files in a subsequent pick
+      input.value = "";
 
       const nameInput = document.getElementById("displayName");
-      if (!nameInput.value.trim()) {
-        const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").slice(0, 50);
-        nameInput.value = cleanName;
+      if (selectedFiles.length === 1 && !nameInput.value.trim()) {
+        nameInput.value = cleanBaseName(selectedFiles[0].file.name);
+      } else if (selectedFiles.length > 1) {
+        // Clear auto-filled single filename so batch mode uses each file's own clean name unless user enters a custom prefix
+        if (selectedFiles.some(f => cleanBaseName(f.file.name) === nameInput.value.trim())) {
+          nameInput.value = "";
+        }
       }
+
+      renderFileQueue();
+    }
+
+    function removeQueuedFile(index) {
+      if (isUploading) return;
+      selectedFiles.splice(index, 1);
+      renderFileQueue();
+    }
+
+    function renderFileQueue() {
+      const cfg = CATEGORY_CONFIG[currentCategory];
+      const dz = document.getElementById("dropZone");
+      const queueEl = document.getElementById("fileQueue");
+      const badgeEl = document.getElementById("fileCountBadge");
+      const btnText = document.getElementById("uploadBtnText");
+      const nameLabel = document.getElementById("displayNameLabel");
+      const nameInput = document.getElementById("displayName");
+
+      const count = selectedFiles.length;
+      badgeEl.textContent = `${count} ${count === 1 ? "file" : "files"} selected`;
+
+      if (count === 0) {
+        dz.classList.remove("has-file");
+        document.getElementById("dropMainText").textContent = "Click to import or drag multiple files here";
+        document.getElementById("dropSubText").textContent = `Max ${cfg.maxMB} MB per file • ${cfg.extLabel}`;
+        queueEl.style.display = "none";
+        queueEl.innerHTML = "";
+        btnText.textContent = "Publish to Roblox Inventory";
+        nameLabel.textContent = "Asset Name";
+        nameInput.placeholder = "Auto-fills from filename or enter custom...";
+        return;
+      }
+
+      const totalMB = selectedFiles.reduce((acc, item) => acc + item.file.size, 0) / (1024 * 1024);
+      dz.classList.add("has-file");
+      document.getElementById("dropMainText").textContent =
+        count === 1
+          ? selectedFiles[0].file.name
+          : `${count} ${currentCategory} files queued (${totalMB.toFixed(2)} MB total)`;
+      document.getElementById("dropSubText").textContent = "Click or drop more files to add to this batch";
+
+      if (count > 1) {
+        btnText.textContent = `Publish ${count} Assets to Inventory`;
+        nameLabel.textContent = "Name Prefix (Optional)";
+        nameInput.placeholder = "Leave blank to use each file's own name, or enter a prefix...";
+      } else {
+        btnText.textContent = "Publish to Roblox Inventory";
+        nameLabel.textContent = "Asset Name";
+        nameInput.placeholder = "Auto-fills from filename or enter custom...";
+      }
+
+      queueEl.style.display = "flex";
+      queueEl.innerHTML = "";
+
+      selectedFiles.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = `queue-item status-${item.status}`;
+
+        const meta = document.createElement("div");
+        meta.className = "queue-meta";
+
+        const title = document.createElement("div");
+        title.className = "queue-name";
+        title.textContent = item.file.name;
+
+        const sub = document.createElement("div");
+        sub.className = "queue-sub";
+        sub.textContent = item.detail;
+
+        meta.append(title, sub);
+        row.appendChild(meta);
+
+        if (!isUploading) {
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "queue-remove";
+          rmBtn.title = "Remove file";
+          rmBtn.innerHTML = "&times;";
+          rmBtn.onclick = (e) => {
+            e.stopPropagation();
+            removeQueuedFile(idx);
+          };
+          row.appendChild(rmBtn);
+        }
+
+        queueEl.appendChild(row);
+      });
     }
 
     const dzEl = document.getElementById("dropZone");
@@ -950,8 +1160,18 @@
 
     function showCopyButtons(show) {
       const displayVal = show ? "block" : "none";
-      document.getElementById("copyRawIdBtn").style.display = displayVal;
-      document.getElementById("copyUriBtn").style.display = displayVal;
+      const copyIdBtn = document.getElementById("copyRawIdBtn");
+      const copyUriBtn = document.getElementById("copyUriBtn");
+      copyIdBtn.style.display = displayVal;
+      copyUriBtn.style.display = displayVal;
+
+      if (show && uploadedAssets.length > 1) {
+        copyIdBtn.textContent = `Copy All ${uploadedAssets.length} IDs`;
+        copyUriBtn.textContent = `Copy All ${uploadedAssets.length} URIs`;
+      } else {
+        copyIdBtn.textContent = "Copy Asset ID";
+        copyUriBtn.textContent = "Copy rbxassetid://";
+      }
     }
 
     function clearSavedData() {
@@ -959,27 +1179,30 @@
         localStorage.removeItem("assetdrop_" + id);
         if (id !== "creatorType") document.getElementById(id).value = "";
       });
-      lastUploadedAssetId = null;
+      uploadedAssets = [];
       showCopyButtons(false);
       logMsg("[Info] Saved API key and Creator ID cleared from browser storage.");
     }
 
-    function copyRawAssetId() {
-      if (!lastUploadedAssetId) return;
-      navigator.clipboard.writeText(String(lastUploadedAssetId)).then(() => {
+    function copyAllAssetIds() {
+      if (!uploadedAssets.length) return;
+      const text = uploadedAssets.map(a => a.assetId).join("
+");
+      navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyRawIdBtn");
-        btn.textContent = `Copied: ${lastUploadedAssetId}`;
-        setTimeout(() => { btn.textContent = "Copy Asset ID"; }, 2000);
+        btn.textContent = uploadedAssets.length === 1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} IDs!`;
+        setTimeout(() => showCopyButtons(true), 2000);
       });
     }
 
-    function copyRbxAssetUri() {
-      if (!lastUploadedAssetId) return;
-      const uri = `rbxassetid://${lastUploadedAssetId}`;
-      navigator.clipboard.writeText(uri).then(() => {
+    function copyAllRbxAssetUris() {
+      if (!uploadedAssets.length) return;
+      const text = uploadedAssets.map(a => `rbxassetid://${a.assetId}`).join("
+");
+      navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyUriBtn");
-        btn.textContent = `Copied: ${uri}`;
-        setTimeout(() => { btn.textContent = "Copy rbxassetid://"; }, 2000);
+        btn.textContent = uploadedAssets.length === 1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} URIs!`;
+        setTimeout(() => showCopyButtons(true), 2000);
       });
     }
 
@@ -992,6 +1215,14 @@
       return `https://create.roblox.com/dashboard/creations/store/${assetId}/configure`;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function logMsg(msg, isError = false, isHtml = false) {
       const box = document.getElementById("terminalBox");
       const body = document.getElementById("logBody");
@@ -1002,6 +1233,7 @@
       } else {
         body.textContent = msg;
       }
+      body.scrollTop = body.scrollHeight;
     }
 
     function getMimeType(file) {
@@ -1009,7 +1241,7 @@
       return MIME_MAP[ext] || file.type || "application/octet-stream";
     }
 
-    async function pollOperation(operationPath, apiKey) {
+    async function pollOperation(operationPath, apiKey, statusPrefix) {
       const cleanPath = operationPath.replace(/^\/+/, "");
       const targetUrl = `https://apis.roblox.com/assets/v1/${cleanPath}`;
       const finalUrl = buildProxyUrl(targetUrl);
@@ -1021,7 +1253,7 @@
         });
         const data = await res.json();
         if (data.done) return data;
-        logMsg(`[OpenCloud] Processing ${currentCategory} on Roblox servers... (Attempt ${i + 1}/15)`);
+        logMsg(`${statusPrefix} Processing on Roblox servers... (Attempt ${i + 1}/15)`);
       }
       throw new Error("Timed out waiting for Roblox processing. Check Creator Hub -> Creations.");
     }
@@ -1055,111 +1287,176 @@
       });
     }
 
-    async function uploadAsset() {
+    function resolveAssetDisplayName(rawInput, fileName, totalCount) {
+      const base = cleanBaseName(fileName);
+      if (totalCount === 1) {
+        return rawInput || base;
+      }
+      if (!rawInput) {
+        return base;
+      }
+      return `${rawInput} - ${base}`.slice(0, 50);
+    }
+
+    async function uploadAssets() {
       saveSettings();
 
       const apiKey = document.getElementById("apiKey").value.trim();
       const creatorType = document.getElementById("creatorType").value;
       const creatorId = document.getElementById("creatorId").value.trim();
-      const displayName = document.getElementById("displayName").value.trim();
+      const rawNameInput = document.getElementById("displayName").value.trim();
       const description = document.getElementById("description").value.trim() || "Uploaded via AssetDrop";
-      const file = document.getElementById("assetFile").files[0];
 
-      if (!apiKey || !creatorId || !displayName || !file) {
-        return logMsg("[Error] Please fill in your API Key, Creator ID, Asset Name, and select a file.", true);
-      }
-
-      const ext = file.name.split(".").pop().toLowerCase();
-      if (ext === "lua" || ext === "luau" || ext === "txt") {
-        return logMsg(
-          "[Error] Raw .lua/.luau text files cannot be uploaded directly.\nWrap your script inside a .rbxm or .rbxmx model container first, then upload under 'Model / Script'.",
-          true
-        );
+      if (!apiKey || !creatorId || selectedFiles.length === 0) {
+        return logMsg("[Error] Please fill in your API Key, Creator ID, and select at least one file.", true);
       }
 
       const cfg = CATEGORY_CONFIG[currentCategory];
-      if (!cfg.allowedExts.includes(ext)) {
-        return logMsg(
-          `[Error] '.${ext}' is not supported under ${currentCategory}.\nAllowed formats: ${cfg.extLabel}`,
-          true
-        );
-      }
-
       const maxBytes = cfg.maxMB * 1024 * 1024;
-      if (file.size > maxBytes) {
-        return logMsg(`[Error] File exceeds the ${cfg.maxMB} MB Open Cloud limit (${(file.size / (1024 * 1024)).toFixed(2)} MB selected).`, true);
+
+      // Pre-validate all selected files before starting upload
+      for (const item of selectedFiles) {
+        const file = item.file;
+        const ext = file.name.split(".").pop().toLowerCase();
+        if (ext === "lua" || ext === "luau" || ext === "txt") {
+          return logMsg(
+            `[Error] '${file.name}': Raw .lua/.luau text files cannot be uploaded directly.
+Wrap scripts inside a .rbxm or .rbxmx model container first.`,
+            true
+          );
+        }
+        if (!cfg.allowedExts.includes(ext)) {
+          return logMsg(
+            `[Error] '${file.name}' (.${ext}) is not supported under ${currentCategory}.
+Allowed formats: ${cfg.extLabel}`,
+            true
+          );
+        }
+        if (file.size > maxBytes) {
+          return logMsg(
+            `[Error] '${file.name}' exceeds the ${cfg.maxMB} MB Open Cloud limit (${(file.size / (1024 * 1024)).toFixed(2)} MB).`,
+            true
+          );
+        }
       }
 
       const btn = document.getElementById("uploadBtn");
       const progWrap = document.getElementById("progressWrap");
       const progFill = document.getElementById("progressFill");
 
+      isUploading = true;
       btn.disabled = true;
+      uploadedAssets = [];
       showCopyButtons(false);
       progWrap.style.display = "block";
       progFill.style.width = "0%";
-      logMsg(`[OpenCloud] Uploading ${file.name} to Roblox...`);
 
-      try {
-        const requestPayload = {
-          assetType: currentCategory,
-          displayName: displayName,
-          description: description,
-          creationContext: {
-            creator: {
-              [creatorType]: String(creatorId)
+      const total = selectedFiles.length;
+      const targetUrl = "https://apis.roblox.com/assets/v1/assets";
+      const finalUrl = buildProxyUrl(targetUrl);
+
+      let failedCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        const item = selectedFiles[i];
+        const file = item.file;
+        const displayName = resolveAssetDisplayName(rawNameInput, file.name, total);
+        const prefix = `[${i + 1}/${total}] ${file.name}`;
+
+        item.status = "uploading";
+        item.detail = "Uploading to Open Cloud...";
+        renderFileQueue();
+        logMsg(`${prefix} — Uploading to Roblox...`);
+
+        try {
+          const requestPayload = {
+            assetType: currentCategory,
+            displayName: displayName,
+            description: description,
+            creationContext: {
+              creator: {
+                [creatorType]: String(creatorId)
+              }
             }
+          };
+
+          const exactMime = getMimeType(file);
+          const typedBlob = new Blob([file], { type: exactMime });
+
+          const formData = new FormData();
+          formData.append("request", JSON.stringify(requestPayload));
+          formData.append("fileContent", typedBlob, file.name);
+
+          const result = await sendWithProgress(finalUrl, apiKey, formData, (pct) => {
+            const overallPct = Math.round(((i + pct / 100) / total) * 100);
+            progFill.style.width = overallPct + "%";
+            item.detail = `Uploading (${pct}%)...`;
+            renderFileQueue();
+            logMsg(`${prefix} — Uploading (${pct}%)...`);
+          });
+
+          if (result.path) {
+            item.detail = "Processing on Roblox...";
+            renderFileQueue();
+            logMsg(`${prefix} — Upload accepted! Waiting for Roblox processing...`);
+
+            const opResult = await pollOperation(result.path, apiKey, `${prefix} —`);
+            if (opResult.response && opResult.response.assetId) {
+              const assetId = opResult.response.assetId;
+              const modState = opResult.response.moderationState || "Reviewing";
+
+              item.status = "done";
+              item.assetId = assetId;
+              item.detail = `ID: ${assetId} • ${modState}`;
+              uploadedAssets.push({
+                fileName: file.name,
+                displayName,
+                assetId,
+                modState
+              });
+            } else {
+              throw new Error("Unexpected response: " + JSON.stringify(opResult));
+            }
+          } else {
+            throw new Error("No operation path returned: " + JSON.stringify(result));
           }
-        };
+        } catch (err) {
+          failedCount++;
+          item.status = "error";
+          item.detail = `Failed: ${err.message.slice(0, 70)}`;
+          logMsg(`${prefix} — Failed: ${err.message}`, true);
+        }
 
-        const exactMime = getMimeType(file);
-        const typedBlob = new Blob([file], { type: exactMime });
+        progFill.style.width = Math.round(((i + 1) / total) * 100) + "%";
+        renderFileQueue();
+      }
 
-        const formData = new FormData();
-        formData.append("request", JSON.stringify(requestPayload));
-        formData.append("fileContent", typedBlob, file.name);
+      isUploading = false;
+      btn.disabled = false;
+      renderFileQueue();
 
-        const targetUrl = "https://apis.roblox.com/assets/v1/assets";
-        const finalUrl = buildProxyUrl(targetUrl);
-
-        const result = await sendWithProgress(finalUrl, apiKey, formData, (pct) => {
-          progFill.style.width = pct + "%";
-          logMsg(`[OpenCloud] Uploading ${file.name} to Roblox... (${pct}%)`);
+      if (uploadedAssets.length > 0) {
+        showCopyButtons(true);
+        const lines = uploadedAssets.map((a, idx) => {
+          const link = getConfigureUrl(a.assetId);
+          return `${idx + 1}. <strong>${escapeHtml(a.displayName)}</strong> (${escapeHtml(a.fileName)})
+   Asset ID: ${a.assetId} | Moderation: ${escapeHtml(a.modState)}
+   Configure: <a href="${link}" target="_blank" rel="noopener noreferrer">${link}</a>`;
         });
 
-        if (result.path) {
-          logMsg(`[OpenCloud] Upload accepted! Processing ${file.name}...`);
-          const opResult = await pollOperation(result.path, apiKey);
-          if (opResult.response && opResult.response.assetId) {
-            const assetId = opResult.response.assetId;
-            const modState = opResult.response.moderationState || "Reviewing";
-            lastUploadedAssetId = assetId;
-            showCopyButtons(true);
+        const header = `[Success] Published ${uploadedAssets.length} of ${total} ${currentCategory} asset(s)!${failedCount > 0 ? ` (${failedCount} failed)` : ""}`;
+        logMsg(`${header}
 
-            const configLink = getConfigureUrl(assetId);
-            logMsg(
-              `[Success] Published to Roblox Inventory!
-Asset ID: ${assetId}
-Moderation: ${modState}
+${lines.join("
 
-Configure Asset in Creator Hub:
-<a href="${configLink}" target="_blank" rel="noopener noreferrer">${configLink}</a>`,
-              false,
-              true
-            );
-          } else {
-            logMsg("[OpenCloud] Operation finished:\n" + JSON.stringify(opResult, null, 2));
-          }
-        } else {
-          logMsg("[OpenCloud] Response:\n" + JSON.stringify(result, null, 2));
-        }
-      } catch (err) {
-        logMsg(`[Upload Failed]
-${err.message}`, true);
-      } finally {
-        btn.disabled = false;
-        setTimeout(() => { progWrap.style.display = "none"; }, 1500);
+")}`, false, true);
+      } else {
+        logMsg(`[Upload Failed] All ${total} file(s) failed to upload. Check your API key, permissions, and file formats.`, true);
       }
+
+      setTimeout(() => {
+        progWrap.style.display = "none";
+      }, 1500);
     }
   </script>
 </body>

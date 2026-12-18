@@ -8,8 +8,11 @@
   <style>
     @font-face {
       font-family: "ArtisticFont";
-      src: url("https://raw.githubusercontent.com/PeppermintGrave/test/main/Artistic-Font.ttf") format("truetype");
-      font-weight: normal;
+      src:
+        url("https://cdn.jsdelivr.net/gh/PeppermintGrave/test@main/Artistic-Font.ttf") format("truetype"),
+        url("https://raw.githubusercontent.com/PeppermintGrave/test/main/Artistic-Font.ttf") format("truetype"),
+        url("https://github.com/PeppermintGrave/test/raw/main/Artistic-Font.ttf") format("truetype");
+      font-weight: 100 900;
       font-style: normal;
       font-display: swap;
     }
@@ -37,10 +40,14 @@
       --warn-text: #f8c471;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: "ArtisticFont", "Builder Sans", "Gotham SSm", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    html, body, input, textarea, select, button, option, code, pre, span, div, p, h1, h2, h3, label, summary {
       font-family: "ArtisticFont", "Builder Sans", "Gotham SSm", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     }
 
@@ -1555,6 +1562,29 @@
     /* =========================================================
        EVENT BINDING & INITIALIZATION
        ========================================================= */
+
+    // Ensure custom font is loaded and applied even if raw.githubusercontent is blocked by CSP/CORS
+    (async function ensureCustomFont() {
+      const fontUrls = [
+        "https://cdn.jsdelivr.net/gh/PeppermintGrave/test@main/Artistic-Font.ttf",
+        "https://raw.githubusercontent.com/PeppermintGrave/test/main/Artistic-Font.ttf",
+        "https://github.com/PeppermintGrave/test/raw/main/Artistic-Font.ttf"
+      ];
+      if (!("FontFace" in window)) return;
+      for (const url of fontUrls) {
+        try {
+          const face = new FontFace("ArtisticFont", `url(${url})`, { weight: "100 900", style: "normal" });
+          const loaded = await face.load();
+          document.fonts.add(loaded);
+          document.documentElement.style.setProperty("font-family", '"ArtisticFont", sans-serif', "important");
+          document.body.style.setProperty("font-family", '"ArtisticFont", sans-serif', "important");
+          break;
+        } catch (err) {
+          // Try next mirror URL
+        }
+      }
+    })();
+
     function initApp() {
       restoreSettings();
       selectCategory("Model");

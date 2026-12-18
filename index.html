@@ -146,9 +146,10 @@
     }
 
     .header-text h1 {
-      font-size: 1.55rem;
+      font-size: 2.15rem;
+      line-height: 1.05;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -920,9 +921,7 @@
   </div>
 
   <script>
-    /* =========================================================
-       CONTINUOUS MOSAIC BACKGROUND ENGINE
-       ========================================================= */
+    /* CONTINUOUS MOSAIC BACKGROUND ENGINE */
     (function initContinuousMosaic() {
       const container = document.getElementById("mosaicBg");
       if (!container) return;
@@ -974,9 +973,7 @@
       });
     })();
 
-    /* =========================================================
-       CORE BATCH UPLOAD & UI LOGIC
-       ========================================================= */
+    /* CORE BATCH UPLOAD & UI LOGIC */
     const PROXY_BASE_URL = "https://roblox-glb-relay.mysticzxd0.workers.dev";
     let currentCategory = "Model";
     let selectedFiles = [];
@@ -1114,7 +1111,7 @@
 
     function toggleKeyVisibility() {
       const inp = document.getElementById("apiKey");
-      inp.type = inp.type === "password" ? "text" : "password";
+      inp.type = inp.type  "password" ? "text" : "password";
     }
 
     function selectCategory(cat) {
@@ -1123,7 +1120,7 @@
       currentCategory = cat;
 
       document.querySelectorAll(".cat-card").forEach(el => {
-        el.classList.toggle("active", el.dataset.cat === cat);
+        el.classList.toggle("active", el.dataset.cat  cat);
       });
 
       const cfg = CATEGORY_CONFIG[cat];
@@ -1146,7 +1143,7 @@
       if (!incoming.length) return;
 
       incoming.forEach(file => {
-        const exists = selectedFiles.some(item => item.file.name === file.name && item.file.size === file.size);
+        const exists = selectedFiles.some(item => item.file.name  file.name && item.file.size  file.size);
         if (!exists) {
           selectedFiles.push({
             file,
@@ -1160,10 +1157,10 @@
       input.value = "";
 
       const nameInput = document.getElementById("displayName");
-      if (selectedFiles.length === 1 && !nameInput.value.trim()) {
+      if (selectedFiles.length  1 && !nameInput.value.trim()) {
         nameInput.value = cleanBaseName(selectedFiles[0].file.name);
       } else if (selectedFiles.length > 1) {
-        if (selectedFiles.some(f => cleanBaseName(f.file.name) === nameInput.value.trim())) {
+        if (selectedFiles.some(f => cleanBaseName(f.file.name)  nameInput.value.trim())) {
           nameInput.value = "";
         }
       }
@@ -1187,9 +1184,9 @@
       const nameInput = document.getElementById("displayName");
 
       const count = selectedFiles.length;
-      badgeEl.textContent = `${count} ${count === 1 ? "file" : "files"} selected`;
+      badgeEl.textContent = `${count} ${count  1 ? "file" : "files"} selected`;
 
-      if (count === 0) {
+      if (count  0) {
         dz.classList.remove("has-file");
         document.getElementById("dropMainText").textContent = "Click to import or drag multiple files here";
         document.getElementById("dropSubText").textContent = `Max ${cfg.maxMB} MB per file • ${cfg.extLabel}`;
@@ -1204,7 +1201,7 @@
       const totalMB = selectedFiles.reduce((acc, item) => acc + item.file.size, 0) / (1024 * 1024);
       dz.classList.add("has-file");
       document.getElementById("dropMainText").textContent =
-        count === 1
+        count  1
           ? selectedFiles[0].file.name
           : `${count} ${currentCategory} files queued (${totalMB.toFixed(2)} MB total)`;
       document.getElementById("dropSubText").textContent = "Click or drop more files to add to this batch";
@@ -1291,7 +1288,7 @@
       const text = uploadedAssets.map(a => a.assetId).join("\n");
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyRawIdBtn");
-        btn.textContent = uploadedAssets.length === 1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} IDs!`;
+        btn.textContent = uploadedAssets.length  1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} IDs!`;
         setTimeout(() => showCopyButtons(true), 2000);
       });
     }
@@ -1301,7 +1298,7 @@
       const text = uploadedAssets.map(a => `rbxassetid://${a.assetId}`).join("\n");
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyUriBtn");
-        btn.textContent = uploadedAssets.length === 1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} URIs!`;
+        btn.textContent = uploadedAssets.length  1 ? `Copied: ${text}` : `Copied ${uploadedAssets.length} URIs!`;
         setTimeout(() => showCopyButtons(true), 2000);
       });
     }
@@ -1389,7 +1386,7 @@
 
     function resolveAssetDisplayName(rawInput, fileName, totalCount) {
       const base = cleanBaseName(fileName);
-      if (totalCount === 1) {
+      if (totalCount  1) {
         return rawInput || base;
       }
       if (!rawInput) {
@@ -1407,7 +1404,7 @@
       const rawNameInput = document.getElementById("displayName").value.trim();
       const description = document.getElementById("description").value.trim() || "Uploaded via AssetDrop";
 
-      if (!apiKey || !creatorId || selectedFiles.length === 0) {
+      if (!apiKey || !creatorId || selectedFiles.length  0) {
         return logMsg("[Error] Please fill in your API Key, Creator ID, and select at least one file.", true);
       }
 
@@ -1417,7 +1414,7 @@
       for (const item of selectedFiles) {
         const file = item.file;
         const ext = file.name.split(".").pop().toLowerCase();
-        if (ext === "lua" || ext === "luau" || ext === "txt") {
+        if (ext  "lua" || ext  "luau" || ext  "txt") {
           return logMsg(
             `[Error] '${file.name}': Raw .lua/.luau text files cannot be uploaded directly.\nWrap scripts inside a .rbxm or .rbxmx model container first.`,
             true
@@ -1550,9 +1547,7 @@
       }, 1500);
     }
 
-    /* =========================================================
-       EVENT BINDING & INITIALIZATION
-       ========================================================= */
+    /* EVENT BINDING & INITIALIZATION */
     function initApp() {
       restoreSettings();
       selectCategory("Model");
@@ -1564,7 +1559,7 @@
           if (cat) selectCategory(cat);
         });
         card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key  "Enter" || e.key  " ") {
             e.preventDefault();
             const cat = card.getAttribute("data-cat");
             if (cat) selectCategory(cat);
@@ -1602,7 +1597,7 @@
       document.getElementById("clearDataBtn").addEventListener("click", clearSavedData);
     }
 
-    if (document.readyState === "loading") {
+    if (document.readyState  "loading") {
       document.addEventListener("DOMContentLoaded", initApp);
     } else {
       initApp();
